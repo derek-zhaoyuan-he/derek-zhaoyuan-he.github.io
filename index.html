@@ -11,7 +11,8 @@ layout: null
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>{{ profile.name | escape }} · {{ profile.university | escape }}</title>
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/png" href="/favicon.png?v={{ site.github.build_revision | slice: 0, 8 }}">
+<link rel="apple-touch-icon" href="/favicon.png">
 <link rel="stylesheet" href="style.css">
 <script defer src="script.js"></script>
 </head>
@@ -28,6 +29,11 @@ layout: null
    <div class="intro">
     <h1 id="title">{{ profile.name | escape }}</h1>
     <div class="affiliation">{{ profile.position | escape }} <span aria-hidden="true"></span> <a href="{{ profile.university_url | escape }}">{{ profile.university | escape }}</a></div>
+    {% capture bio %}{% include_relative _data/bio.txt %}{% endcapture %}
+    {% assign bio = bio | strip %}
+    {% if bio != empty %}
+    <p class="bio">{{ bio | escape }}</p>
+    {% endif %}
     <div class="quick">
      <a class="social" title="{{ profile.email | escape }}" href="mailto:{{ profile.email | escape }}"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Email</a>
      <a class="social" href="{{ profile.github | escape }}"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
@@ -73,8 +79,18 @@ layout: null
      {% else %}
      {{ paper.venue | escape }}{% if paper.volume %}, {{ paper.volume | escape }}{% if paper.issue %}({{ paper.issue | escape }}){% endif %}{% endif %}{% if paper.pages %}, {{ paper.pages | escape }}{% endif %}
      {% endif %}
-     {% if paper.status %}<span class="status">{{ paper.status | escape }}</span>{% endif %}
     </div>
+    {% if paper.status or paper.dates or paper.location %}
+    <div class="event">
+     {% if paper.status %}<span class="status">{{ paper.status | escape }}</span>{% endif %}
+     {% if paper.dates %}
+     <span class="event-detail"><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>{{ paper.dates | escape }}</span>
+     {% endif %}
+     {% if paper.location %}
+     <span class="event-detail"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>{{ paper.location | escape }}</span>
+     {% endif %}
+    </div>
+    {% endif %}
     {% if paper.doi %}
     <div class="pub-tools">
      <a href="https://doi.org/{{ paper.doi | escape }}"><svg class="icon" aria-hidden="true"><use href="#link"/></svg> DOI {{ paper.doi | escape }}</a>
