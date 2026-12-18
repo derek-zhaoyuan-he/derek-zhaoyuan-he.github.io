@@ -36,6 +36,9 @@ layout: null
     {% endif %}
     <div class="quick">
      <a class="social" title="{{ profile.email | escape }}" href="mailto:{{ profile.email | escape }}"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Email</a>
+     {% if profile.google_scholar and profile.google_scholar != empty %}
+     <a class="social" href="{{ profile.google_scholar | escape }}"><svg class="icon" aria-hidden="true"><use href="#scholar"/></svg>Google Scholar</a>
+     {% endif %}
      <a class="social" href="{{ profile.github | escape }}"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
      <a class="social" href="{{ profile.linkedin | escape }}"><svg class="icon" aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a>
     </div>
