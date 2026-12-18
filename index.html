@@ -1,0 +1,109 @@
+---
+layout: null
+---
+{% assign profile = site.data.profile -%}
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{ profile.name | escape }}, {{ profile.position | escape }} at {{ profile.university | escape }}.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>{{ profile.name | escape }} · {{ profile.university | escape }}</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+</head>
+<body id="about">
+<a href="#main" class="skip">Skip to content</a>
+{% include_relative icons.svg %}
+<main id="main">
+ <section class="hero" aria-labelledby="title">
+  <div class="wrap">
+   <button class="theme" hidden aria-label="Switch to dark mode" title="Switch to dark mode" type="button">
+    <svg viewBox="0 0 24 24" class="icon moon" aria-hidden="true"><path d="M20.7 14A9.08 9.08 0 0 1 10 3.3 8.96 8.96 0 1 0 20.7 14Z"/></svg>
+    <svg viewBox="0 0 24 24" class="icon sun" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg>
+   </button>
+   <div class="intro">
+    <h1 id="title">{{ profile.name | escape }}</h1>
+    <div class="affiliation">{{ profile.position | escape }} <span aria-hidden="true"></span> <a href="{{ profile.university_url | escape }}">{{ profile.university | escape }}</a></div>
+    <div class="quick">
+     <a class="social" title="{{ profile.email | escape }}" href="mailto:{{ profile.email | escape }}"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Email</a>
+     <a class="social" href="{{ profile.github | escape }}"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+     <a class="social" href="{{ profile.linkedin | escape }}"><svg class="icon" aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a>
+    </div>
+   </div>
+  </div>
+  {% include_relative waves.svg %}
+ </section>
+ <section class="content wrap" id="research" aria-labelledby="research-title">
+  <h2 id="research-title">Research Interests</h2>
+  <ul class="interests" role="list">
+   {% for interest in site.data.interests %}
+   <li>{{ interest | escape }}</li>
+   {% endfor %}
+  </ul>
+ </section>
+ <section id="publications" class="wrap content publications" aria-labelledby="pub-title">
+  <h2 id="pub-title">Publications</h2>
+  {% for paper in site.data.publications %}
+  <article class="paper">
+   <div class="year">{{ paper.year }}</div>
+   <div>
+    {% assign title = paper.title | escape | replace: 'Risk-Stratified', '<span class="keep">Risk-Stratified</span>' %}
+    {% if paper.doi %}
+    <h3><a href="https://doi.org/{{ paper.doi | escape }}">{{ title }}</a></h3>
+    {% else %}
+    <h3>{{ title }}</h3>
+    {% endif %}
+    <p class="authors">
+     {% for author in paper.authors %}
+      {%- if author == profile.publication_name -%}
+       <strong>{{ author | escape }}</strong>
+      {%- else -%}
+       <span class="keep">{{ author | escape }}</span>
+      {%- endif -%}
+      {% unless forloop.last %}, {% endunless %}
+     {%- endfor %}
+    </p>
+    <div class="meta">
+     {% if paper.venue_url %}
+     <a href="{{ paper.venue_url | escape }}">{{ paper.venue | escape }}</a>
+     {% else %}
+     {{ paper.venue | escape }}{% if paper.volume %}, {{ paper.volume | escape }}{% if paper.issue %}({{ paper.issue | escape }}){% endif %}{% endif %}{% if paper.pages %}, {{ paper.pages | escape }}{% endif %}
+     {% endif %}
+     {% if paper.status %}<span class="status">{{ paper.status | escape }}</span>{% endif %}
+    </div>
+    {% if paper.doi %}
+    <div class="pub-tools">
+     <a href="https://doi.org/{{ paper.doi | escape }}"><svg class="icon" aria-hidden="true"><use href="#link"/></svg> DOI {{ paper.doi | escape }}</a>
+     {% if paper.bibtex_key %}
+     <button hidden type="button" aria-expanded="false" aria-controls="cite-{{ forloop.index }}" aria-label="BibTeX for {{ paper.title | escape }}"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>BibTeX</button>
+     {% endif %}
+    </div>
+    {% if paper.bibtex_key %}
+    <div class="cite" id="cite-{{ forloop.index }}" hidden>
+<pre id="bib-{{ forloop.index }}">@article{ {{- paper.bibtex_key | escape -}},
+  title = { {{- paper.title | escape | replace: 'Industry 4.0', '{Industry 4.0}' -}} },
+  author = { {{- paper.authors | join: ' and ' | escape -}} },
+  journal = { {{- paper.venue | escape -}} },
+  year = { {{- paper.year -}} },
+  volume = { {{- paper.volume | escape -}} },
+  number = { {{- paper.issue | escape -}} },
+  pages = { {{- paper.pages | escape -}} },
+  doi = { {{- paper.doi | escape -}} }
+}</pre>
+     <button type="button" data-copy="bib-{{ forloop.index }}" class="copy"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>Copy BibTeX</span></button>
+    </div>
+    {% endif %}
+    {% endif %}
+   </div>
+  </article>
+  {% endfor %}
+ </section>
+</main>
+<footer><div class="wrap"><span>© {{ site.time | date: "%Y" }} {{ profile.name | escape }}</span><a class="foot-link" href="#about">Back to top</a></div></footer>
+<div role="status" aria-live="polite" class="offscreen" id="announce"></div>
+</body>
+</html>
