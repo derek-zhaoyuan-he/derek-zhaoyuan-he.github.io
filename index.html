@@ -29,6 +29,9 @@ layout: null
    <div class="intro">
     <h1 id="title">{{ profile.name | escape }}</h1>
     <div class="affiliation">{{ profile.position | escape }} <span aria-hidden="true"></span> <a href="{{ profile.university_url | escape }}">{{ profile.university | escape }}</a></div>
+    {% if profile.location and profile.location != empty %}
+    <p class="location"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>{{ profile.location | escape }}</p>
+    {% endif %}
     {% capture bio %}{% include_relative _data/bio.txt %}{% endcapture %}
     {% assign bio = bio | strip %}
     {% if bio != empty %}

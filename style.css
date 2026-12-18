@@ -60,6 +60,8 @@ h1,h2{color:var(--ink);font:400 clamp(1.88rem,2.6vw,2.18rem)/1.17 var(--serif);l
 h1{font-size:clamp(2.1rem,4.66vw,4.04rem);line-height:1.12;letter-spacing:-.052em;text-wrap:balance}
 .affiliation{line-height:1.4;gap:.7em;color:var(--brand);margin-top:.8rem;font-weight:700;font-size:clamp(1.08rem,1.54vw,1.27rem);letter-spacing:-.01em;flex-wrap:wrap;row-gap:.2rem}
 .affiliation span{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.78}
+.location{display:flex;align-items:center;gap:.42rem;margin-top:.48rem;font-size:clamp(.875rem,3.8vw,1rem);line-height:1.45;color:var(--muted);text-wrap:balance}
+.location .icon{width:1.1em;height:1.1em;color:var(--brand)}
 .bio{max-width:min(58ch,46vw);margin-top:1.2rem;line-height:1.65;white-space:pre-line;overflow-wrap:anywhere}
 .quick{margin-top:1.42rem;gap:.35rem 1.8rem;flex-wrap:wrap}
 .social{font-weight:700;font-size:1rem;gap:.48rem;min-height:2.1rem;white-space:nowrap}
@@ -123,7 +125,7 @@ footer .wrap{justify-content:space-between;gap:1rem;min-height:5.2rem;font-size:
  .event{gap:.35rem 1rem}
  .wave-field{top:auto;bottom:-2.3rem;left:-13%;width:126%;height:9.4rem;transform:none;opacity:.83}
  h1{font-size:clamp(1.9rem,8.5vw,3rem);line-height:1.13}
- .affiliation{gap:.53em;margin-top:.78rem;font-size:clamp(.96rem,3.8vw,1.09rem)}
+ .affiliation{gap:.48em;margin-top:.78rem;font-size:clamp(.9rem,3.8vw,1.09rem)}
  .theme{width:2.3rem;height:2.3rem;top:.5rem;right:-.55rem}
  .theme svg{width:1.17rem;height:1.17rem}
  h2{font-size:1.83rem}h3,.paper h3{font-size:1.14rem}
@@ -142,7 +144,7 @@ footer .wrap{justify-content:space-between;gap:1rem;min-height:5.2rem;font-size:
 }
 @media(max-width:370px){
  .wrap{width:89%}h1{font-size:8.8vw}.quick{column-gap:.92rem}
- .affiliation{font-size:.91rem;gap:.39rem}.social{font-size:.94rem}
+ .affiliation{align-items:flex-start;flex-direction:column;font-size:.95rem;gap:.15rem}.affiliation span{display:none}.social{font-size:.94rem}
  .pub-tools{font-size:.9rem;gap:.2rem .9rem}
  footer .wrap{font-size:.86rem;gap:.7rem}
 }
