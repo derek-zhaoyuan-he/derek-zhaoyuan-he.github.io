@@ -1,0 +1,42 @@
+[
+  {
+    "year": 2027,
+    "title": "Averages Improve, Critical Cases Regress: Risk-Stratified Assurance for Clinical ML Software Updates",
+    "authors": [
+      "Zhaoyuan He",
+      "Chetan Arora",
+      "John Grundy"
+    ],
+    "venue": "IEEE SANER 2027 · Research Track",
+    "venue_url": "https://conf.researchr.org/track/saner-2027/saner-2027-papers",
+    "status": "Accepted"
+  },
+  {
+    "year": 2022,
+    "title": "Blockchain Applications in Forestry: A Systematic Literature Review",
+    "authors": [
+      "Zhaoyuan He",
+      "Paul Turner"
+    ],
+    "venue": "Applied Sciences",
+    "volume": "12",
+    "issue": "8",
+    "pages": "3723",
+    "doi": "10.3390/app12083723",
+    "bibtex_key": "he2022blockchain"
+  },
+  {
+    "year": 2021,
+    "title": "A Systematic Review on Technologies and Industry 4.0 in the Forest Supply Chain: A Framework Identifying Challenges and Opportunities",
+    "authors": [
+      "Zhaoyuan He",
+      "Paul Turner"
+    ],
+    "venue": "Logistics",
+    "volume": "5",
+    "issue": "4",
+    "pages": "88",
+    "doi": "10.3390/logistics5040088",
+    "bibtex_key": "he2021industry"
+  }
+]
