@@ -85,7 +85,7 @@ layout: null
     {% if paper.bibtex_key %}
     <div class="cite" id="cite-{{ forloop.index }}" hidden>
 <pre id="bib-{{ forloop.index }}">@article{ {{- paper.bibtex_key | escape -}},
-  title = { {{- paper.title | escape | replace: 'Industry 4.0', '{Industry 4.0}' -}} },
+  title = { {{- paper.title | escape | replace: 'Industry 4.0', '&#123;Industry 4.0&#125;' -}} },
   author = { {{- paper.authors | join: ' and ' | escape -}} },
   journal = { {{- paper.venue | escape -}} },
   year = { {{- paper.year -}} },
