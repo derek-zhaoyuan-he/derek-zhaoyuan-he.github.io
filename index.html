@@ -3,9 +3,10 @@ layout: null
 ---
 {% assign profile = site.data.profile -%}
 <!doctype html>
-<html lang="en-AU">
+<html lang="en-AU" data-theme="dark">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{{ profile.name | escape }}, {{ profile.position | escape }} at {{ profile.university | escape }}.">
 <meta name="referrer" content="no-referrer">
@@ -22,7 +23,7 @@ layout: null
 <main id="main">
  <section class="hero" aria-labelledby="title">
   <div class="wrap">
-   <button class="theme" hidden aria-label="Switch to dark mode" title="Switch to dark mode" type="button">
+   <button class="theme" hidden aria-label="Switch to light mode" title="Switch to light mode" type="button">
     <svg viewBox="0 0 24 24" class="icon moon" aria-hidden="true"><path d="M20.7 14A9.08 9.08 0 0 1 10 3.3 8.96 8.96 0 1 0 20.7 14Z"/></svg>
     <svg viewBox="0 0 24 24" class="icon sun" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg>
    </button>
