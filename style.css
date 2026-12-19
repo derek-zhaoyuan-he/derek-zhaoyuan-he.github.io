@@ -137,8 +137,10 @@ footer .wrap{justify-content:space-between;gap:1rem;min-height:5.2rem;font-size:
  .pub-tools{gap:.25rem 1.1rem}.publications .paper:last-child{padding-bottom:0}
  footer .wrap{min-height:4.4rem;font-size:.9rem}
 }
+@media(max-width:620px){
+ .quick{max-width:24rem;column-gap:1.15rem}
+}
 @media(max-width:540px){
- .quick{display:grid;grid-template-columns:max-content max-content;justify-items:start;column-gap:1.75rem}
  .event{flex-direction:column;align-items:flex-start}
  .event .status{margin-bottom:.16rem}
 }

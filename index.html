@@ -43,6 +43,9 @@ layout: null
      {% if profile.google_scholar and profile.google_scholar != empty %}
      <a class="social" href="{{ profile.google_scholar | escape }}"><svg class="icon" aria-hidden="true"><use href="#scholar"/></svg>Google Scholar</a>
      {% endif %}
+     {% if profile.orcid and profile.orcid != empty %}
+     <a class="social" href="{{ profile.orcid | escape }}" rel="me"><svg class="icon" aria-hidden="true"><use href="#orcid"/></svg>ORCID</a>
+     {% endif %}
      <a class="social" href="{{ profile.github | escape }}"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
      <a class="social" href="{{ profile.linkedin | escape }}"><svg class="icon" aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a>
     </div>
